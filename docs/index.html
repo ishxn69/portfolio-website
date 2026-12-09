@@ -352,6 +352,18 @@ nav b{font-size:16px}
 .scroll-cue .wheel{position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#000000;animation:cue-wheel .75s ease-in-out 2}
 @keyframes cue-wheel{0%{transform:translateY(0);opacity:1}80%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:0}}
 @keyframes cue-out{0%{opacity:1}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden;display:none}}
+/* Touch devices (chosen by input, not width): a hand swipes up 14px twice (swipe up = scroll down), a small arrow fades in above it.
+   Mouse/trackpad, or neither query matching: the mouse above */
+.scroll-cue .touch{display:none;position:relative;width:64px;height:64px}
+.scroll-cue .hand{position:absolute;left:21px;top:23px;width:22px;height:28px;animation:cue-swipe .75s ease-in-out 2}
+.scroll-cue .hand svg,.scroll-cue .arrow svg{display:block}
+.scroll-cue .arrow{position:absolute;left:25px;top:1px;width:10px;height:6px;opacity:0;animation:cue-arrow .75s ease-out 2}
+@keyframes cue-swipe{0%{transform:translateY(0);opacity:0}15%{transform:translateY(0);opacity:1}75%{transform:translateY(-14px);opacity:1}100%{transform:translateY(-14px);opacity:0}}
+@keyframes cue-arrow{0%,40%{transform:translateY(3px);opacity:0}75%{transform:translateY(0);opacity:1}100%{transform:translateY(-2px);opacity:0}}
+@media (hover:none) and (pointer:coarse){
+.scroll-cue .mouse{display:none}
+.scroll-cue .touch{display:block}
+}
 @media (prefers-reduced-motion:reduce){.scroll-cue{display:none}}
 /* SCROLL CUE (experiment) end */
 </style>
@@ -648,7 +660,7 @@ document.querySelectorAll('.js-mail').forEach(function (a) {
 </script>
 <!-- TIMELINE FILL (experiment) end -->
 <!-- SCROLL CUE (experiment) start: delete this block and the matching CSS block to remove it -->
-<div class="scroll-cue" aria-hidden="true"><span class="mouse"><span class="wheel"></span></span></div>
+<div class="scroll-cue" aria-hidden="true"><span class="mouse"><span class="wheel"></span></span><span class="touch"><span class="arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 5 5 1l4 4" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hand"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M7 15V3.5a2 2 0 0 1 4 0V12a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v5.5c0 4.7-3 8-7.5 8H11c-2.8 0-4.6-1.3-6-3.6L2.4 18.6a1.7 1.7 0 0 1 2.6-2.2z" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="round"/></svg></span></span></div>
 <!-- SCROLL CUE (experiment) end -->
 </body>
 </html>
