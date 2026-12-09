@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan — Lorem Ipsum</title>
+<style>
+:root{--bg:#FFFFFF;--alt:#F5F5F7;--ink:#1D1D1F;--sub:#6E6E73;--blue:#0071E3;--line:#D2D2D7;--black:#000000;--on-dark:#F5F5F7;--sub-dark:#86868B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Helvetica,sans-serif;font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:900px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{height:52px;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+nav b{font-size:17px;letter-spacing:-.02em}
+nav ul{display:flex;gap:16px;list-style:none}
+nav ul a{display:block;padding:15px 8px}
+/* Phone menu button: hidden here; the phone media query shows it and lays out nav.open ul */
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:980px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.menu-btn .x,nav.open .menu-btn .bars{display:none}
+nav.open .menu-btn .x{display:block}
+.menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{padding:96px 0}
+.alt{background:var(--alt)}
+h2{font-size:44px;line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start}
+.split>h2{position:sticky;top:48px}
+.center{text-align:center}
+.center h2{font-size:56px;margin-bottom:56px}
+.contact.center h2{margin-bottom:20px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:980px}
+h3{font-size:28px;line-height:1.2;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:980px;padding:12px 24px;border:0;font:inherit;cursor:pointer}
+.btn.sm{padding:8px 18px;font-size:14px}
+.btn.line{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.btn svg{width:16px;height:16px;fill:#FFFFFF}
+.btn.line svg{fill:#0071E3}
+.actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+
+/* Hero: title left, video right */
+.hero{padding:96px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.hero .name{font-size:24px;font-weight:600;color:var(--sub);margin-bottom:8px}
+.hero h1{font-size:clamp(52px,7.15vw - 7.5px,68px);line-height:1.04;letter-spacing:-.04em;font-weight:700}
+.hero .tag{font-size:21px;color:var(--sub);margin:20px 0 28px;max-width:420px}
+.hero .actions{justify-content:flex-start}
+.video{position:relative;border-radius:28px;overflow:hidden;background:var(--black);aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%;object-fit:cover}
+.sound{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;border-radius:980px;background:rgba(29,29,31,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--on-dark);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s}
+.sound:hover{background:rgba(29,29,31,.9)}
+.sound:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sound svg{width:20px;height:20px;fill:none;stroke:var(--on-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound .on{display:none}
+.sound[aria-pressed="true"] .on{display:block}
+.sound[aria-pressed="true"] .off{display:none}
+.sound .play{display:none;fill:var(--on-dark);stroke:none}
+.sound.paused .play{display:block}
+.sound.paused .off{display:none}
+
+.about .copy{max-width:640px;font-size:19px;line-height:1.6;color:var(--sub)}
+.about .copy p+p{margin-top:20px}
+.about .copy .lede{font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);margin-bottom:32px}
+
+.tree{position:relative;padding-left:48px}
+.tree::before{content:"";position:absolute;left:7px;top:36px;bottom:36px;width:2px;background:var(--line)}
+.node{position:relative;border-radius:20px;padding:32px 36px;background:var(--alt)}
+.alt .node{background:var(--bg)}
+.node+.node{margin-top:24px}
+.node::before{content:"";position:absolute;left:-48px;top:40px;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px var(--bg)}
+.alt .node::before{box-shadow:0 0 0 6px var(--alt)}
+.node::after{content:"";position:absolute;left:-26px;top:47px;width:26px;height:2px;background:var(--line)}
+.meta{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--sub);margin-bottom:8px}
+.org{color:var(--sub);margin:4px 0 16px}
+.node ul{padding-left:18px}
+.node li+li{margin-top:6px}
+
+.dark{background:var(--black);color:var(--on-dark)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
+.project{background:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.project.feature{grid-column:1/-1;flex-direction:row;border-radius:32px;min-height:340px}
+.project.feature .body{padding:48px;flex:0 0 42%;justify-content:center}
+.project.feature h3{font-size:34px}
+.project.feature p{font-size:19px}
+.project.feature .viz{flex:1;height:auto;padding:48px 48px 0 0;background:none}
+.viz{height:200px;padding:32px 28px 0}
+.viz svg{display:block;width:100%;height:100%}
+.project .body{padding:28px;display:flex;flex-direction:column;flex:1}
+.project h3{font-size:23px;margin-bottom:10px}
+.project p{color:var(--sub-dark);margin-bottom:20px}
+.project .tools{font-size:13px;color:var(--sub-dark);border-top:1px solid #3a3a3c;padding-top:16px;margin-top:auto;margin-bottom:12px}
+
+.skills{border-top:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.skill h3{font-size:15px;font-weight:600;color:var(--sub);letter-spacing:0}
+.skill p{font-size:21px;line-height:1.45;letter-spacing:-.01em}
+
+.contact{text-align:center}
+.contact h2{font-size:64px;margin-bottom:20px}
+.contact p{font-size:23px;color:var(--sub);margin-bottom:36px}
+footer{background:var(--alt);font-size:12px;color:var(--sub)}
+footer .wrap div{border-top:1px solid var(--line);padding:20px 0 28px}
+
+/* Typing title */
+.type{height:1.04em;white-space:nowrap}
+.type span span span{font-size:0;letter-spacing:-.04em;animation:12s step-end infinite}
+.type span span:nth-child(2) span{animation-delay:4s}
+.type span span:nth-child(3) span{animation-delay:8s}
+.caret{display:inline-block;width:.05em;height:.9em;margin-left:.08em;vertical-align:-.1em;background:var(--ink);animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.type span span span:nth-child(1){animation-name:c1}
+.type span span span:nth-child(2){animation-name:c2}
+.type span span span:nth-child(3){animation-name:c3}
+.type span span span:nth-child(4){animation-name:c4}
+.type span span span:nth-child(5){animation-name:c5}
+.type span span span:nth-child(6){animation-name:c6}
+.type span span span:nth-child(7){animation-name:c7}
+.type span span span:nth-child(8){animation-name:c8}
+.type span span span:nth-child(9){animation-name:c9}
+.type span span span:nth-child(10){animation-name:c10}
+.type span span span:nth-child(11){animation-name:c11}
+.type span span span:nth-child(12){animation-name:c12}
+.type span span span:nth-child(13){animation-name:c13}
+.type span span span:nth-child(14){animation-name:c14}
+@keyframes c1{0%{font-size:1em}33%,100%{font-size:0}}
+@keyframes c2{0%{font-size:0}.83%{font-size:1em}32.58%,100%{font-size:0}}
+@keyframes c3{0%{font-size:0}1.67%{font-size:1em}32.16%,100%{font-size:0}}
+@keyframes c4{0%{font-size:0}2.5%{font-size:1em}31.74%,100%{font-size:0}}
+@keyframes c5{0%{font-size:0}3.33%{font-size:1em}31.32%,100%{font-size:0}}
+@keyframes c6{0%{font-size:0}4.17%{font-size:1em}30.9%,100%{font-size:0}}
+@keyframes c7{0%{font-size:0}5%{font-size:1em}30.48%,100%{font-size:0}}
+@keyframes c8{0%{font-size:0}5.83%{font-size:1em}30.06%,100%{font-size:0}}
+@keyframes c9{0%{font-size:0}6.67%{font-size:1em}29.64%,100%{font-size:0}}
+@keyframes c10{0%{font-size:0}7.5%{font-size:1em}29.22%,100%{font-size:0}}
+@keyframes c11{0%{font-size:0}8.33%{font-size:1em}28.8%,100%{font-size:0}}
+@keyframes c12{0%{font-size:0}9.17%{font-size:1em}28.38%,100%{font-size:0}}
+@keyframes c13{0%{font-size:0}10%{font-size:1em}27.96%,100%{font-size:0}}
+@keyframes c14{0%{font-size:0}10.83%{font-size:1em}27.54%,100%{font-size:0}}
+@media (prefers-reduced-motion:reduce){
+.type span span span,.caret{animation:none!important}
+.type span span:first-child span{font-size:1em}
+}
+
+@media (max-width:900px){
+.hero .wrap{grid-template-columns:1fr;gap:40px}
+/* one column: scale with the column so "Dolor Sit Amet" fits from 320px */
+.hero h1{font-size:clamp(34px,14.5vw - 7px,52px)}
+.split{grid-template-columns:1fr;gap:32px}
+.split>h2{position:static}
+.project.feature{flex-direction:column}
+.project.feature .viz{order:-1;flex:none;padding:32px 28px 0;height:200px}
+.project.feature .body{flex:none;padding:28px}
+/* tap targets at least 44px */
+.btn.sm{min-height:44px;padding:0 20px}
+.project .body{padding-bottom:18px}
+.project .tools{margin-bottom:0}
+.project .body>a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+}
+@media (max-width:800px){
+nav{position:relative}
+nav ul{display:none}
+.menu-btn{display:inline-flex;margin-left:auto;margin-right:8px}
+nav b{white-space:nowrap}
+nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;z-index:10;padding:4px 24px 12px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+nav.open ul li+li{border-top:1px solid var(--line)}
+nav.open ul a{display:flex;align-items:center;min-height:48px;padding:0;font-size:17px;color:var(--ink)}
+section{padding:80px 0}
+.hero{padding:48px 0 64px}
+h2,.center h2{font-size:36px}
+.center h2{margin-bottom:40px}
+.contact h2{font-size:42px}
+.grid{grid-template-columns:1fr}
+.viz,.project.feature .viz{height:150px}
+.project.feature h3{font-size:26px}
+.project .tools{font-size:14px}
+.skill{grid-template-columns:1fr;gap:4px}
+.tree{padding-left:32px}
+.node{padding:28px 24px}
+.node::before{left:-32px}
+.node::after{left:-18px;width:18px}
+.meta{flex-direction:column;gap:2px}
+}
+@media (max-width:420px){
+/* brand, menu and Contact on one line: icon-only menu, label kept for screen readers */
+.menu-btn{min-width:44px;justify-content:center;padding:0;margin-right:4px}
+.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tree{padding-left:24px}
+.node{padding:24px 20px}
+.node::before{left:-24px}
+.node::after{left:-10px;width:10px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Alex Morgan</b>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Menu</span></button>
+  <ul id="navLinks"><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li></ul>
+  <a class="btn sm" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="intro">
+    <div class="name">Alex Morgan</div>
+    <h1 class="type" aria-label="Lorem Ipsum, Dolor Sit Amet, Consectetur"><span aria-hidden="true"><span><span>L</span><span>o</span><span>r</span><span>e</span><span>m</span><span>&nbsp;</span><span>I</span><span>p</span><span>s</span><span>u</span><span>m</span></span><span><span>D</span><span>o</span><span>l</span><span>o</span><span>r</span><span>&nbsp;</span><span>S</span><span>i</span><span>t</span><span>&nbsp;</span><span>A</span><span>m</span><span>e</span><span>t</span></span><span><span>C</span><span>o</span><span>n</span><span>s</span><span>e</span><span>c</span><span>t</span><span>e</span><span>t</span><span>u</span><span>r</span></span><i class="caret"></i></span></h1>
+    <p class="tag">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p>
+    <div class="actions">
+      <a class="btn sm" href="https://github.com/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="btn sm line" href="https://linkedin.com/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .51.53 0 1.18 0h13.64C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.18a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zM8.65 13.4V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.88h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.85.7-2.17 1.19v-1h-2.4c.03.68 0 7.23 0 7.23h2.4z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <div class="video">
+    <video id="intro" src="intro.mp4" poster="intro-still.jpg" muted loop playsinline preload="metadata" aria-label="Introduction video of Alex Morgan"></video>
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Unmute video">
+      <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <span id="soundLabel">Unmute</span>
+    </button>
+  </div>
+</div></header>
+
+<section class="about alt" id="about"><div class="wrap split">
+  <h2>About me.</h2>
+  <div class="copy">
+    <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</p>
+    <p>Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.</p>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap split">
+  <h2>Work<br>experience.</h2>
+  <div class="tree">
+    <article class="node">
+      <div class="meta"><span>Internship</span><span>Feb 2023 – Aug 2023</span></div>
+      <h3>Lorem Ipsum Intern</h3>
+      <div class="org">Dolor Sit Co.</div>
+      <ul>
+        <li>Lorem ipsum dolor sit amet consectetur adipiscing elit.</li>
+        <li>Sed do eiusmod tempor incididunt ut labore et dolore.</li>
+        <li>Ut enim ad minim veniam quis nostrud exercitation ullamco.</li>
+      </ul>
+    </article>
+    <article class="node">
+      <div class="meta"><span>Research project</span><span>Sep 2021 – May 2022</span></div>
+      <h3>Amet Consectetur Lead</h3>
+      <div class="org">Adipiscing Elit Institute</div>
+      <ul>
+        <li>Duis aute irure dolor in reprehenderit in voluptate.</li>
+        <li>Excepteur sint occaecat cupidatat non proident sunt.</li>
+        <li>Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="dark center" id="projects"><div class="wrap">
+  <h2>Projects.</h2>
+  <div class="grid">
+    <article class="project feature">
+      <div class="body">
+        <h3>Lorem Ipsum Dolor</h3>
+        <p>Consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
+        <div class="tools">Power BI, SQL, Excel</div>
+        <a href="#">View project ›</a>
+      </div>
+      <div class="viz"><svg viewBox="0 0 280 160" preserveAspectRatio="none" aria-hidden="true"><g fill="#6E6E73"><rect x="0" y="100" width="30" height="60" rx="4"/><rect x="42" y="80" width="30" height="80" rx="4"/><rect x="84" y="92" width="30" height="68" rx="4"/><rect x="126" y="60" width="30" height="100" rx="4"/><rect x="168" y="70" width="30" height="90" rx="4"/><rect x="210" y="40" width="30" height="120" rx="4"/></g><rect x="252" y="12" width="28" height="148" rx="4" fill="#F5F5F7"/></svg></div>
+    </article>
+    <article class="project">
+      <div class="viz"><svg viewBox="0 0 280 160" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 40,48 80,44 120,70 160,82 200,108 240,114 280,134" fill="none" stroke="#F5F5F7" stroke-width="3"/><polyline points="0,60 40,76 80,86 120,108 160,122 200,134 240,142 280,150" fill="none" stroke="#6E6E73" stroke-width="3"/></svg></div>
+      <div class="body">
+        <h3>Sit Amet Consectetur</h3>
+        <p>Ut labore et dolore magna aliqua enim ad minim veniam.</p>
+        <div class="tools">Python, pandas, scikit-learn</div>
+        <a href="#">View project ›</a>
+      </div>
+    </article>
+    <article class="project">
+      <div class="viz"><svg viewBox="0 0 280 160" aria-hidden="true"><g fill="#6E6E73"><circle cx="20" cy="140" r="6"/><circle cx="45" cy="122" r="6"/><circle cx="66" cy="134" r="6"/><circle cx="84" cy="105" r="6"/><circle cx="110" cy="112" r="6"/><circle cx="128" cy="82" r="6"/><circle cx="154" cy="96" r="6"/><circle cx="172" cy="62" r="6"/><circle cx="200" cy="70" r="6"/><circle cx="220" cy="38" r="6"/><circle cx="244" cy="50" r="6"/><circle cx="262" cy="20" r="6"/></g><line x1="10" y1="145" x2="270" y2="22" stroke="#F5F5F7" stroke-width="2"/></svg></div>
+      <div class="body">
+        <h3>Elit Sed Eiusmod</h3>
+        <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+        <div class="tools">R, ggplot2, statistics</div>
+        <a href="#">View project ›</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="alt" id="education"><div class="wrap split">
+  <h2>Education.</h2>
+  <div class="tree">
+    <article class="node">
+      <div class="meta"><span>Postgraduate</span><span>2019 – 2021</span></div>
+      <h3>Lorem Ipsum Dolor Master</h3>
+      <div class="org">Adipiscing Elit Institute</div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+    </article>
+    <article class="node">
+      <div class="meta"><span>Undergraduate</span><span>2016 – 2019</span></div>
+      <h3>Sit Amet Bachelor</h3>
+      <div class="org">Consectetur University</div>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap split">
+  <h2>Skills.</h2>
+  <div class="skills">
+    <div class="skill"><h3>Languages</h3><p>SQL, Python, R</p></div>
+    <div class="skill"><h3>Visualisation</h3><p>Power BI, Tableau, Excel, Matplotlib</p></div>
+    <div class="skill"><h3>Analysis</h3><p>Statistics, regression, A/B testing, forecasting</p></div>
+    <div class="skill"><h3>Tools</h3><p>pandas, scikit-learn, PostgreSQL, Git</p></div>
+  </div>
+</div></section>
+
+<section class="contact center alt" id="contact"><div class="wrap">
+  <h2>Get in touch.</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p>
+  <div class="actions">
+    <a class="btn" href="mailto:contact@example.com">Email me</a>
+    <a class="btn line" href="https://linkedin.com/">Message on LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div>© 2026 Alex Morgan</div></div></footer>
+
+<script>
+(function () {
+  var v = document.getElementById('intro');
+  var b = document.getElementById('sound');
+  var l = document.getElementById('soundLabel');
+  // Browsers only allow autoplay with sound off, so start muted.
+  v.muted = true;
+  // Autoplay only on screens wider than 800px, and not with reduced motion or data saver.
+  // Elsewhere the poster shows and the sound button starts the video (3MB saved on phones).
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (window.matchMedia('(min-width: 801px)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) {
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function label() {
+    var paused = v.paused && v.muted;
+    b.classList.toggle('paused', paused);
+    b.setAttribute('aria-pressed', String(!v.muted));
+    b.setAttribute('aria-label', paused ? 'Play video with sound' : v.muted ? 'Unmute video' : 'Mute video');
+    l.textContent = paused ? 'Play' : v.muted ? 'Unmute' : 'Mute';
+  }
+  b.addEventListener('click', function () {
+    v.muted = !v.muted;
+    if (!v.muted) { v.volume = 1; if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
+    label();
+  });
+  v.addEventListener('play', label);
+  v.addEventListener('pause', label);
+  label();
+})();
+</script>
+<script>
+(function () {
+  // Phone menu: the button is shown only at 800px and below (phone CSS).
+  var nav = document.querySelector('nav');
+  var btn = document.getElementById('menuBtn');
+  function set(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  document.getElementById('navLinks').addEventListener('click', function (e) {
+    if (e.target.closest('a')) set(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

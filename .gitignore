@@ -1,0 +1,11 @@
+# Mac folder settings
+.DS_Store
+
+# Personal Claude Code settings and permissions (the shared hook lives in .claude/settings.json)
+.claude/settings.local.json
+
+# Secrets: keys, tokens and passwords never go in git
+.env
+.env.*
+*.pem
+*.key

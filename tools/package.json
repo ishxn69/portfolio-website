@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs",
+    "check:fast": "node check.mjs --fast",
+    "setup": "npm install && npx playwright install webkit"
+  },
+  "devDependencies": {
+    "@fontsource-variable/roboto": "^5.3.1",
+    "playwright": "^1"
+  }
+}
