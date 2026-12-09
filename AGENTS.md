@@ -13,7 +13,7 @@ The Multipeer canvas shows two frames built from `docs/index.html`. Multipeer st
 - `../.designs/frame-6.html`: desktop preview, 1440px wide
 - `../.designs/frame-7.html`: phone preview, 390px wide
 
-Edit `docs/index.html` only. The master agent rebuilds both frames from it after each change. Frames cannot run scripts or play video, so they show `../.assets/intro-still.jpg` in place of the video.
+Edit `docs/index.html` only. The master agent rebuilds both frames from it after each change with `tools/sync-frames.sh`. Frames cannot run scripts or play video, so they show `../.assets/intro-still.jpg` in place of the video. The canvas also skips SVG icons whose stroke is set in CSS (the Menu button, the sound icon): judge those from the check's screenshots, not the frames.
 
 ## Who owns what
 
