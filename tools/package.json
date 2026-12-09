@@ -5,7 +5,7 @@
   "scripts": {
     "check": "node check.mjs",
     "check:fast": "node check.mjs --fast",
-    "setup": "npm install && npx playwright install webkit"
+    "setup": "npm install && npx playwright install webkit firefox"
   },
   "devDependencies": {
     "@fontsource-variable/roboto": "^5.3.1",

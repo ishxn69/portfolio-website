@@ -8,7 +8,11 @@
 :root{--bar:53px;--bg:#FFFFFF;--alt:#F5F5F7;--ink:#1D1D1F;--sub:#6E6E73;--blue:#0071E3;--line:#D2D2D7;--black:#000000;--on-dark:#F5F5F7;--sub-dark:#86868B}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Helvetica,sans-serif;font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased}
+/* System font per platform: SF on Apple (unchanged), Segoe UI on Windows (Firefox/Edge/Opera there have none of the Apple names, and Helvetica maps to Arial), Roboto on Android/Linux.
+   Headings use the Display cut of Segoe UI Variable (Windows 11). -moz-osx-font-smoothing: Firefox on macOS otherwise draws text heavier than Safari/Chrome */
+:root{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,Inter,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;--sans-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,Inter,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,.about .copy .lede{font-family:var(--sans-display)}
 a{color:var(--blue);text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .narrow{max-width:900px}
@@ -22,11 +26,13 @@ nav ul a{display:block;padding:15px 8px}
 /* Resume (outline) + Contact (filled), like the hero's outline/filled pair */
 .nav-cta{display:flex;gap:8px;flex:none}
 /* Phone menu button: hidden here; the phone media query shows it and lays out nav.open ul */
-.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:980px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
-.menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;-webkit-appearance:none;appearance:none;border-radius:980px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.menu-btn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .menu-btn .x,nav.open .menu-btn .bars{display:none}
 nav.open .menu-btn .x{display:block}
 .menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* Firefox: no extra inner focus border/padding inside <button> */
+.menu-btn::-moz-focus-inner,.sound::-moz-focus-inner{border:0;padding:0}
 section{padding:96px 0}
 .alt{background:var(--alt)}
 h2{font-size:44px;line-height:1.1;letter-spacing:-.03em;font-weight:700}
@@ -37,10 +43,10 @@ h2{font-size:44px;line-height:1.1;letter-spacing:-.03em;font-weight:700}
 .contact.center h2{margin-bottom:20px}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:980px}
 h3{font-size:28px;line-height:1.2;letter-spacing:-.015em}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:980px;padding:12px 24px;border:0;font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:980px;padding:12px 24px;border:0;font:inherit;line-height:1.47;text-decoration:none;cursor:pointer}
 .btn.sm{padding:8px 18px;font-size:14px}
 .btn.line{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
-.btn svg{width:16px;height:16px;fill:#FFFFFF}
+.btn svg{flex:none;width:16px;height:16px;fill:#FFFFFF}
 .btn.line svg{fill:#0071E3}
 .actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
 
@@ -48,16 +54,18 @@ h3{font-size:28px;line-height:1.2;letter-spacing:-.015em}
 .hero{padding:96px 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .hero .name{font-size:24px;font-weight:600;color:var(--sub);margin-bottom:8px}
-.hero h1{font-size:clamp(40px,5.96vw - 6.2px,58px);line-height:1.04;letter-spacing:-.04em;font-weight:700}
+.hero .intro{container-type:inline-size}
+/* title sized from its own column (cqi), so a classic Windows scrollbar can't push it past the column; = the old 5.96vw - 6.2px without a scrollbar. vw line is the fallback */
+.hero h1{font-size:clamp(40px,5.96vw - 6.2px,58px);font-size:clamp(40px,12.814cqi,58px);line-height:1.04;letter-spacing:-.04em;font-weight:700}
 .hero .tag{font-size:21px;color:var(--sub);margin:20px 0 12px;max-width:420px}
 .hero .prev{font-size:14px;line-height:1.5;color:var(--sub-dark);margin-bottom:28px;max-width:420px}
 .hero .actions{justify-content:flex-start}
 .video{position:relative;border-radius:28px;overflow:hidden;background:var(--black);aspect-ratio:16/9}
 .video video{display:block;width:100%;height:100%;object-fit:cover}
-.sound{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;border-radius:980px;background:rgba(29,29,31,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--on-dark);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s}
+.sound{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;-webkit-appearance:none;appearance:none;line-height:1;border-radius:980px;background:rgba(29,29,31,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--on-dark);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s}
 .sound:hover{background:rgba(29,29,31,.9)}
 .sound:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.sound svg{width:20px;height:20px;fill:none;stroke:var(--on-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--on-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sound .on{display:none}
 .sound[aria-pressed="true"] .on{display:block}
 .sound[aria-pressed="true"] .off{display:none}
@@ -82,8 +90,8 @@ h3{font-size:28px;line-height:1.2;letter-spacing:-.015em}
 /* Icon-only email button: 44px tap box, 36px visible circle (4px transparent border), takes 36px of layout */
 .mail-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-4px 0;border:4px solid transparent;border-radius:50%;background:transparent;background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--blue);transition:background-color .2s}
 .mail-icon:hover{background-color:rgba(0,113,227,.08)}
-.mail-icon svg{width:16px;height:16px;fill:var(--blue)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mail-icon svg{flex:none;width:16px;height:16px;fill:var(--blue)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .facts small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 .about .copy{max-width:640px;font-size:19px;line-height:1.6;color:var(--sub)}
 .about .copy p+p{margin-top:20px}
@@ -351,10 +359,10 @@ nav b{font-size:16px}
 <body>
 <nav><div class="wrap">
   <b>Ishan Gadekar</b>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Menu</span></button>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><svg class="bars" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Menu</span></button>
   <ul id="navLinks"><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#skills">Skills</a></li></ul>
   <div class="nav-cta">
-    <a class="btn sm line" href="#" id="resumeBtn" aria-label="Download resume"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.25 1.75a.75.75 0 0 1 1.5 0v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 0 1 1.06-1.06l2.22 2.22V1.75zM2 11.25a.75.75 0 0 1 .75.75v1.25c0 .14.11.25.25.25h10a.25.25 0 0 0 .25-.25V12a.75.75 0 0 1 1.5 0v1.25A1.75 1.75 0 0 1 13 15H3a1.75 1.75 0 0 1-1.75-1.75V12a.75.75 0 0 1 .75-.75z"/></svg>Resume</a>
+    <a class="btn sm line" href="#" id="resumeBtn" aria-label="Download resume"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.25 1.75a.75.75 0 0 1 1.5 0v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 0 1 1.06-1.06l2.22 2.22V1.75zM2 11.25a.75.75 0 0 1 .75.75v1.25c0 .14.11.25.25.25h10a.25.25 0 0 0 .25-.25V12a.75.75 0 0 1 1.5 0v1.25A1.75 1.75 0 0 1 13 15H3a1.75 1.75 0 0 1-1.75-1.75V12a.75.75 0 0 1 .75-.75z"/></svg>Resume</a>
     <a class="btn sm" href="#contact">Contact</a>
   </div>
 </div></nav>
@@ -366,18 +374,18 @@ nav b{font-size:16px}
     <p class="tag">I’m a Data Graduate who loves solving real problems with Data and AI.</p>
     <p class="prev">Prev: Machine Learning Intern and Post-Graduate Researcher at the South Australian immunoGENomics Cancer Institute (SAiGENCI).</p>
     <div class="actions">
-      <a class="btn sm" href="https://github.com/ishxn69"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-      <a class="btn sm line" href="https://www.linkedin.com/in/ishangadekar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .51.53 0 1.18 0h13.64C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.18a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zM8.65 13.4V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.88h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.85.7-2.17 1.19v-1h-2.4c.03.68 0 7.23 0 7.23h2.4z"/></svg>LinkedIn</a>
-      <a class="btn sm line js-mail" href="#contact" data-u="gadekar.ishan" data-d="gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 2.2V11a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V5.2L8.4 9.1a.75.75 0 0 1-.8 0L1.5 5.2z"/></svg>Email</a>
+      <a class="btn sm" href="https://github.com/ishxn69"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="btn sm line" href="https://www.linkedin.com/in/ishangadekar/"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .51.53 0 1.18 0h13.64C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.18a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zM8.65 13.4V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.88h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.85.7-2.17 1.19v-1h-2.4c.03.68 0 7.23 0 7.23h2.4z"/></svg>LinkedIn</a>
+      <a class="btn sm line js-mail" href="#contact" data-u="gadekar.ishan" data-d="gmail.com"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 2.2V11a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V5.2L8.4 9.1a.75.75 0 0 1-.8 0L1.5 5.2z"/></svg>Email</a>
     </div>
   </div>
   <div class="video">
     <video id="intro" src="intro.mp4" poster="intro-still.jpg" muted playsinline preload="metadata" aria-label="Introduction video of Ishan Gadekar"></video>
     <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Unmute video">
-      <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-      <svg class="replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66"/><path d="M4 4v4.5h4.5"/></svg>
-      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
-      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <svg class="replay" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66"/><path d="M4 4v4.5h4.5"/></svg>
+      <svg class="off" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+      <svg class="on" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span id="soundLabel">Unmute</span>
     </button>
   </div>
@@ -392,7 +400,7 @@ nav b{font-size:16px}
         <div><dt>Name</dt><dd>Ishan Gadekar</dd></div>
         <div><dt>Nationality</dt><dd>Indian</dd></div>
         <div><dt>Visa status</dt><dd>485 Visa – Post-Study Work<small>Full working rights</small></dd></div>
-        <div class="mail-row"><dt>Email</dt><dd><a class="mail-icon js-mail" href="#contact" data-u="gadekar.ishan" data-d="gmail.com" title="Email me"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 2.2V11a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V5.2L8.4 9.1a.75.75 0 0 1-.8 0L1.5 5.2z"/></svg><span class="vh">Email me</span></a></dd></div>
+        <div class="mail-row"><dt>Email</dt><dd><a class="mail-icon js-mail" href="#contact" data-u="gadekar.ishan" data-d="gmail.com" title="Email me"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 2.2V11a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V5.2L8.4 9.1a.75.75 0 0 1-.8 0L1.5 5.2z"/></svg><span class="vh">Email me</span></a></dd></div>
       </dl>
     </div>
   </div>

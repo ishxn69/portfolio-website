@@ -9,8 +9,13 @@
 //   landscape   phones held sideways: 560–940px wide, 320–430px tall; also fails when a
 //               fixed or sticky bar covers more than 30% of the screen
 //   android     phone and tablet widths with Roboto, Android's font, in place of Apple's fonts
-// Exit code 1 when any FAIL is found.
-import { chromium, webkit } from 'playwright';
+//   samsung     Samsung Internet: Android widths with Roboto, a Samsung user agent and forced dark
+//               mode (on by default in Samsung Internet), in Chrome's engine (full check only)
+//   firefox     the chrome widths in Firefox's engine (full check only; skipped if it can't start)
+//   edge        the chrome widths in Microsoft Edge (full check only; skipped if not installed)
+// Opera and Samsung Internet use Chrome's engine (Chromium), so the chrome sweeps cover their layout.
+// Exit code 1 when any FAIL is found. A browser that is optional and can't start is a SKIP, not a FAIL.
+import { chromium, webkit, firefox } from 'playwright';
 import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -117,12 +122,21 @@ function ranges(widths) {
   return out.map(([a, b]) => a === b ? `${a}` : `${a}–${b}`).join(', ') + 'px';
 }
 
-function newContext(browser, touch, width, height) {
+// Samsung Internet on a Galaxy phone; its dark mode darkens pages that don't opt out.
+const SAMSUNG = {
+  userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36',
+  colorScheme: 'dark',
+};
+
+function newContext(browser, touch, width, height, extra = {}) {
+  // Firefox has no mobile emulation: it gets touch input but not isMobile.
+  const mobile = touch && browser.browserType().name() !== 'firefox';
   return browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: touch ? 2 : 1,
-    isMobile: touch, hasTouch: touch,
+    isMobile: mobile, hasTouch: touch,
     reducedMotion: 'reduce', // shows the first title role in full, so screenshots are stable
+    ...extra,
   });
 }
 
@@ -135,12 +149,12 @@ async function useAndroidFonts(page) {
 }
 
 // One sweep: groups of widths sharing an input type, each page resized width by width.
-async function sweep(browser, label, groups, { landscape = false, android = false } = {}) {
+async function sweep(browser, label, groups, { landscape = false, android = false, extra = {} } = {}) {
   const found = new Map();
   let count = 0;
   for (const { touch, widths, height } of groups) {
     if (!widths.length) continue;
-    const ctx = await newContext(browser, touch, widths[0], height(widths[0]));
+    const ctx = await newContext(browser, touch, widths[0], height(widths[0]), extra);
     const page = await ctx.newPage();
     await page.goto(site, { waitUntil: 'load' });
     if (android) await useAndroidFonts(page);
@@ -158,11 +172,13 @@ async function sweep(browser, label, groups, { landscape = false, android = fals
   return found.size;
 }
 
-async function launch(label, start) {
+async function launch(label, start, { optional = false } = {}) {
   try { return await start(); }
   catch (err) {
+    const why = err.message.split('\n').find(l => /error|not found|could not|doesn't exist|err\]/i.test(l) && !/headless mode/.test(l)) || err.message.split('\n')[0];
+    if (optional) { log(`SKIP ${label}: could not start (${why.trim()})`); return null; }
     result[`${label} could not start`] = [0];
-    log(`FAIL ${label}: could not start (${err.message.split('\n')[0]}). Run: npm run setup`);
+    log(`FAIL ${label}: could not start (${why.trim()}). Run: npm run setup`);
     return null;
   }
 }
@@ -185,18 +201,33 @@ if (chrome) {
 const safari = fast ? null : await launch('safari', () => webkit.launch());
 if (safari) failCount += await sweep(safari, 'safari', portrait);
 else if (!fast) failCount++;
+const ffox = fast ? null : await launch('firefox', () => firefox.launch(), { optional: true });
+if (ffox) failCount += await sweep(ffox, 'firefox', portrait);
+const edge = fast ? null : await launch('edge', () => chromium.launch({ channel: 'msedge' }), { optional: true });
+if (edge) failCount += await sweep(edge, 'edge', portrait);
+// Samsung Internet's dark mode: Chrome's forced-dark rendering plus a dark colour scheme.
+const samsung = fast ? null : await launch('samsung', () =>
+  chromium.launch({ channel: 'chrome', args: ['--enable-features=WebContentsForceDark'] }));
+if (samsung) failCount += await sweep(samsung, 'samsung internet',
+  [{ touch: true, widths: between(320, 1024, 10), height: w => (w <= 430 ? 844 : 1024) }],
+  { android: true, extra: SAMSUNG });
+else if (!fast) failCount++;
 
 // Screenshots and tap-target warnings at the sample sizes, in each engine.
 if (!fast) {
   await mkdir(shots, { recursive: true });
-  for (const [engine, browser] of [['chrome', chrome], ['safari', safari]]) {
+  // Samsung Internet runs on phones and tablets only: its usual Galaxy widths.
+  const engines = [['chrome', chrome, SAMPLES], ['safari', safari, SAMPLES], ['firefox', ffox, SAMPLES],
+    ['edge', edge, SAMPLES], ['samsung', samsung, [360, 412, 820], { android: true, extra: SAMSUNG }]];
+  for (const [engine, browser, sizes, opts = {}] of engines) {
     if (!browser) continue;
     log(`Screenshots, ${engine}:`);
-    for (const width of SAMPLES) {
+    for (const width of sizes) {
       const touch = width <= TOUCH_MAX;
-      const ctx = await newContext(browser, touch, width, touch ? 1024 : 900);
+      const ctx = await newContext(browser, touch, width, touch ? (width <= 430 ? 844 : 1024) : 900, opts.extra);
       const page = await ctx.newPage();
       await page.goto(site, { waitUntil: 'load' });
+      if (opts.android) await useAndroidFonts(page);
       const file = path.join(shots, `${engine}-${width}.png`);
       await page.screenshot({ path: file, fullPage: true });
       const { warns } = await page.evaluate(inspect, { touch, landscape: false });
@@ -209,8 +240,7 @@ if (!fast) {
     }
   }
 }
-await chrome?.close();
-await safari?.close();
+for (const b of [chrome, safari, ffox, edge, samsung]) await b?.close();
 
 if (json) console.log(JSON.stringify(result));
 log(`\n${failCount} fail(s)${fast ? '' : `, ${warnCount} warning(s)`}.`);
