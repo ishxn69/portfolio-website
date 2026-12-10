@@ -43,7 +43,7 @@ A Stop hook (`.claude/settings.json` → `tools/stop-hook.mjs`) runs the fast ch
 ## Page conventions
 
 - **Email address:** never in the HTML as text or in a plain `mailto:` link (spam). Email links use `class="js-mail" href="#contact" data-u="…" data-d="…"`; a script builds the `mailto:` on load.
-- **Experiments:** the person tries ideas out before deciding. Put each experiment in its own blocks marked `/* NAME (experiment) start/end */` and `<!-- NAME (experiment) start/end -->`, change nothing else, and mark its `DESIGN-LOG.md` line EXPERIMENT, so deleting the blocks removes it fully. Live now: `SCROLL CUE`, `TIMELINE FILL`.
+- **Experiments:** the person tries ideas out before deciding. Put each experiment in its own blocks marked `/* NAME (experiment) start/end */` and `<!-- NAME (experiment) start/end -->`, change nothing else, and mark its `DESIGN-LOG.md` line EXPERIMENT, so deleting the blocks removes it fully. Live now: `SCROLL CUE`, `TIMELINE FILL`, `SVG TILT`, `BADGE HOVER`, `MOBILE TILT`.
 - **Ad-hoc browser scripts:** only WebKit is installed for Playwright scripts outside the check; import from `tools/node_modules/playwright`.
 
 ## Before publishing

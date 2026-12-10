@@ -361,6 +361,20 @@ nav b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.badge img{transition:none}.badge:hover img{transform:none}}
 /* BADGE HOVER (experiment) end */
+/* MOBILE TILT (experiment) start: delete this block and the matching script block to remove it.
+   Touch only: the script adds .mt-play the first time a project SVG or badge image is half on screen; it swings 0 → -30° → +30° → 0 once.
+   perspective 600px keeps the near edge inside the tile padding (overflow:hidden on .project) at 30° */
+@media (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.project .viz,.badge{perspective:600px}
+.mt-play{animation:mt-swing 1.5s linear both}
+@keyframes mt-swing{
+  0%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}
+  22%{transform:rotateY(-30deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  66%{transform:rotateY(30deg);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  100%{transform:rotateY(0deg)}
+}
+}
+/* MOBILE TILT (experiment) end */
 /* SCROLL CUE (experiment) start: delete this block and the matching HTML block to remove it */
 .scroll-cue{position:fixed;left:50%;top:50%;z-index:40;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 12px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:cue-out .4s ease 1.5s forwards}
 .scroll-cue .mouse{position:relative;width:24px;height:38px;border:2px solid #000000;border-radius:12px}
@@ -689,6 +703,23 @@ document.querySelectorAll('.js-mail').forEach(function (a) {
 })();
 </script>
 <!-- SVG TILT (experiment) end -->
+<!-- MOBILE TILT (experiment) start: delete this block and the matching CSS block to remove it -->
+<script>
+(function () {
+  // Touch screens only, never with reduced motion: swing each project SVG and badge once, the first time it is half on screen
+  if (!window.matchMedia || !('IntersectionObserver' in window)) return;
+  if (!matchMedia('(hover:none) and (pointer:coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('mt-play');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.project .viz svg, .badge img').forEach(function (el) { io.observe(el); });
+})();
+</script>
+<!-- MOBILE TILT (experiment) end -->
 <!-- SCROLL CUE (experiment) start: delete this block and the matching CSS block to remove it -->
 <div class="scroll-cue" aria-hidden="true"><span class="mouse"><span class="wheel"></span></span><span class="touch"><span class="arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 5 5 1l4 4" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hand"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M7 15V3.5a2 2 0 0 1 4 0V12a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v5.5c0 4.7-3 8-7.5 8H11c-2.8 0-4.6-1.3-6-3.6L2.4 18.6a1.7 1.7 0 0 1 2.6-2.2z" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="round"/></svg></span></span></div>
 <!-- SCROLL CUE (experiment) end -->
