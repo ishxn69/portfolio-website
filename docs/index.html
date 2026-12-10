@@ -127,11 +127,6 @@ h3{font-size:28px;line-height:1.2;letter-spacing:-.015em}
 .dark{background:var(--black);color:var(--on-dark)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
 .project{background:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.project.feature{grid-column:1/-1;flex-direction:row;border-radius:32px;min-height:340px}
-.project.feature .body{padding:48px;flex:0 0 42%;justify-content:center}
-.project.feature h3{font-size:34px}
-.project.feature p{font-size:19px}
-.project.feature .viz{flex:1;height:auto;padding:48px 48px 0 0;background:none}
 .viz{height:200px;padding:32px 28px 0}
 .viz svg{display:block;width:100%;height:100%}
 .project .body{padding:28px;display:flex;flex-direction:column;flex:1}
@@ -147,7 +142,7 @@ h3{font-size:28px;line-height:1.2;letter-spacing:-.015em}
 .contact{text-align:center}
 .contact h2{font-size:64px;margin-bottom:20px}
 .contact p{font-size:23px;color:var(--sub);margin-bottom:36px}
-footer{background:var(--alt);font-size:12px;color:var(--sub)}
+footer{background:var(--alt);font-size:12px;color:var(--sub);text-align:center}
 footer .wrap div{border-top:1px solid var(--line);padding:20px 0 28px}
 
 /* Typing title */
@@ -214,9 +209,6 @@ footer .wrap div{border-top:1px solid var(--line);padding:20px 0 28px}
 .hero .actions{justify-content:center}
 .split{grid-template-columns:1fr;gap:32px}
 .split>h2{position:static}
-.project.feature{flex-direction:column}
-.project.feature .viz{order:-1;flex:none;padding:32px 28px 0;height:200px}
-.project.feature .body{flex:none;padding:28px}
 /* tap targets at least 44px */
 .btn.sm{min-height:44px;padding:0 20px}
 /* nav: brand, links and icon + "Resume" + Contact on one line; links and pills tightened so they fit from 801px */
@@ -266,8 +258,9 @@ h2,.center h2{font-size:36px}
 .center h2{margin-bottom:40px}
 .contact h2{font-size:42px}
 .grid{grid-template-columns:1fr}
-.viz,.project.feature .viz{height:150px}
-.project.feature h3{font-size:26px}
+/* project pictures: box follows the 400×160 graphic (width-bound on phones), capped near desktop size */
+.viz{height:auto}
+.viz svg{height:auto;aspect-ratio:5/2;max-width:420px;margin-inline:auto}
 .project .tools{font-size:14px}
 .skill{grid-template-columns:1fr;gap:4px}
 .tree{padding-left:32px}
@@ -354,6 +347,20 @@ nav b{font-size:16px}
 .tl-sheen{display:none}
 }
 /* TIMELINE FILL (experiment) end */
+/* SVG TILT (experiment) start: delete this block and the matching script block to remove it.
+   The script sets the transform on .project .viz svg while a mouse moves over the tile */
+.project .viz{perspective:900px}
+.project .viz svg{transition:transform .35s cubic-bezier(.2,.7,.2,1);transform-origin:50% 50%;will-change:transform}
+@media (prefers-reduced-motion:reduce){.project .viz svg{transform:none!important;transition:none}}
+/* SVG TILT (experiment) end */
+/* BADGE HOVER (experiment) start: delete this block to remove it.
+   Mouse only: hovering a certification badge scales its image (transform, so the caption and the other badge stay put) */
+@media (hover:hover) and (pointer:fine){
+.badge img{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.badge:hover img{transform:scale(1.12)}
+}
+@media (prefers-reduced-motion:reduce){.badge img{transition:none}.badge:hover img{transform:none}}
+/* BADGE HOVER (experiment) end */
 /* SCROLL CUE (experiment) start: delete this block and the matching HTML block to remove it */
 .scroll-cue{position:fixed;left:50%;top:50%;z-index:40;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 12px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:cue-out .4s ease 1.5s forwards}
 .scroll-cue .mouse{position:relative;width:24px;height:38px;border:2px solid #000000;border-radius:12px}
@@ -458,31 +465,22 @@ nav b{font-size:16px}
 <section class="dark center" id="projects"><div class="wrap">
   <h2>Projects.</h2>
   <div class="grid">
-    <article class="project feature">
-      <div class="body">
-        <h3>Lorem Ipsum Dolor</h3>
-        <p>Consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
-        <div class="tools">Power BI, SQL, Excel</div>
-        <a href="#">View project ›</a>
-      </div>
-      <div class="viz"><svg viewBox="0 0 280 160" preserveAspectRatio="none" aria-hidden="true"><g fill="#6E6E73"><rect x="0" y="100" width="30" height="60" rx="4"/><rect x="42" y="80" width="30" height="80" rx="4"/><rect x="84" y="92" width="30" height="68" rx="4"/><rect x="126" y="60" width="30" height="100" rx="4"/><rect x="168" y="70" width="30" height="90" rx="4"/><rect x="210" y="40" width="30" height="120" rx="4"/></g><rect x="252" y="12" width="28" height="148" rx="4" fill="#F5F5F7"/></svg></div>
-    </article>
     <article class="project">
-      <div class="viz"><svg viewBox="0 0 280 160" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 40,48 80,44 120,70 160,82 200,108 240,114 280,134" fill="none" stroke="#F5F5F7" stroke-width="3"/><polyline points="0,60 40,76 80,86 120,108 160,122 200,134 240,142 280,150" fill="none" stroke="#6E6E73" stroke-width="3"/></svg></div>
+      <div class="viz"><svg viewBox="0 0 400 160" aria-hidden="true"><rect x="0.75" y=".75" width="123.9" height="44.5" rx="8" fill="none" stroke="#3a3a3c" stroke-width="1.5"/><rect x="12.00" y="12" width="40" height="4" rx="2" fill="#6E6E73"/><rect x="12.00" y="23" width="58" height="10" rx="2" fill="#F5F5F7"/><rect x="138.05" y=".75" width="123.9" height="44.5" rx="8" fill="none" stroke="#3a3a3c" stroke-width="1.5"/><rect x="149.30" y="12" width="40" height="4" rx="2" fill="#6E6E73"/><rect x="149.30" y="23" width="46" height="10" rx="2" fill="#F5F5F7"/><rect x="275.35" y=".75" width="123.9" height="44.5" rx="8" fill="none" stroke="#3a3a3c" stroke-width="1.5"/><rect x="286.60" y="12" width="40" height="4" rx="2" fill="#6E6E73"/><rect x="286.60" y="23" width="64" height="10" rx="2" fill="#F5F5F7"/><g fill="#6E6E73"><rect x="0.00" y="106" width="28" height="52" rx="3"/><rect x="41.33" y="88" width="28" height="70" rx="3"/><rect x="82.66" y="114" width="28" height="44" rx="3"/><rect x="123.99" y="66" width="28" height="92" rx="3" fill="#F5F5F7"/><rect x="165.32" y="98" width="28" height="60" rx="3"/><rect x="206.65" y="120" width="28" height="38" rx="3"/><rect x="247.98" y="92" width="28" height="66" rx="3"/><rect x="289.31" y="110" width="28" height="48" rx="3"/><rect x="330.64" y="128" width="28" height="30" rx="3"/><rect x="371.97" y="102" width="28" height="56" rx="3"/></g><line x1="0" y1="159.25" x2="400" y2="159.25" stroke="#3a3a3c" stroke-width="1.5"/></svg></div>
       <div class="body">
-        <h3>Sit Amet Consectetur</h3>
-        <p>Ut labore et dolore magna aliqua enim ad minim veniam.</p>
-        <div class="tools">Python, pandas, scikit-learn</div>
-        <a href="#">View project ›</a>
+        <h3>Film Investment Dashboard</h3>
+        <p>An interactive dashboard built in response to a stakeholder email showing which film genres and budget sizes pay off, built on 4,803 TMDB movies. I cleaned and modeled the data in Power Query, wrote 10 DAX measures (median ROI, hit rate, profit), and set clear rules for what counts, so the acquisitions team can compare return and risk on one page.</p>
+        <div class="tools">Power BI, Power Query, DAX</div>
+        <a href="https://github.com/ishxn69/film-investment-dashboard" target="_blank" rel="noopener">View project ›</a>
       </div>
     </article>
     <article class="project">
-      <div class="viz"><svg viewBox="0 0 280 160" aria-hidden="true"><g fill="#6E6E73"><circle cx="20" cy="140" r="6"/><circle cx="45" cy="122" r="6"/><circle cx="66" cy="134" r="6"/><circle cx="84" cy="105" r="6"/><circle cx="110" cy="112" r="6"/><circle cx="128" cy="82" r="6"/><circle cx="154" cy="96" r="6"/><circle cx="172" cy="62" r="6"/><circle cx="200" cy="70" r="6"/><circle cx="220" cy="38" r="6"/><circle cx="244" cy="50" r="6"/><circle cx="262" cy="20" r="6"/></g><line x1="10" y1="145" x2="270" y2="22" stroke="#F5F5F7" stroke-width="2"/></svg></div>
+      <div class="viz"><svg viewBox="0 0 400 160" aria-hidden="true"><rect x="0" y="2" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="32" y="2" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="64" y="2" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="96" y="2" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="128" y="2" width="28" height="28" rx="4" fill="#3a3a3c"/><rect x="160" y="2" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="0" y="34" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="32" y="34" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="64" y="34" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="96" y="34" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="128" y="34" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="160" y="34" width="28" height="28" rx="4" fill="#3a3a3c"/><rect x="0" y="66" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="32" y="66" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="64" y="66" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="96" y="66" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="128" y="66" width="28" height="28" rx="4" fill="#3a3a3c"/><rect x="160" y="66" width="28" height="28" rx="4" fill="#3a3a3c"/><rect x="0" y="98" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="32" y="98" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="64" y="98" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="96" y="98" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="128" y="98" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="160" y="98" width="28" height="28" rx="4" fill="#3a3a3c"/><rect x="0" y="130" width="28" height="28" rx="4" fill="#3a3a3c"/><rect x="32" y="130" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="64" y="130" width="28" height="28" rx="4" fill="#6E6E73"/><rect x="96" y="130" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="128" y="130" width="28" height="28" rx="4" fill="#F5F5F7"/><rect x="160" y="130" width="28" height="28" rx="4" fill="#6E6E73"/><path d="M110 80c-6-8-11-13-11-19a11 11 0 0 1 22 0c0 6-5 11-11 19z" fill="#F5F5F7" stroke="#1D1D1F" stroke-width="2" stroke-linejoin="round"/><circle cx="110" cy="61" r="4" fill="#1D1D1F"/><path d="M124 58H226" fill="none" stroke="#6E6E73" stroke-width="1.5" stroke-dasharray="3 4"/><rect x="232.75" y="14.75" width="166.5" height="88.5" rx="8" fill="none" stroke="#6E6E73" stroke-width="1.5"/><circle cx="364" cy="38" r="9" fill="#6E6E73"/><path d="M240 96l38-34 26 22 18-14 38 26z" fill="#3a3a3c"/><path d="M252 96l6-10M262 96l3-8M290 96l4-9M330 96l5-10M346 96l3-7" stroke="#F5F5F7" stroke-width="2" stroke-linecap="round"/><rect x="232" y="126" width="74" height="10" rx="2" fill="#F5F5F7"/><rect x="308" y="126" width="56" height="10" rx="2" fill="#6E6E73"/><rect x="366" y="126" width="34" height="10" rx="2" fill="#3a3a3c"/><g fill="#6E6E73"><rect x="232" y="148" width="20" height="4" rx="2"/><rect x="308" y="148" width="16" height="4" rx="2"/><rect x="366" y="148" width="14" height="4" rx="2"/></g></svg></div>
       <div class="body">
-        <h3>Elit Sed Eiusmod</h3>
-        <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
-        <div class="tools">R, ggplot2, statistics</div>
-        <a href="#">View project ›</a>
+        <h3>Rangeland Cover from Ground Photos</h3>
+        <p>Do ground photos improve satellite maps of rangeland? I combined Sentinel-2 satellite images, weather records and DINOv2 features from about 6,800 field photos to predict green, dry and bare ground cover at 358 Australian survey sites. A random forest using the photos cut error by 29–56% compared with guessing the average cover, and a simpler linear model did even better on green and dry cover. Every test used sites the model had never seen.</p>
+        <div class="tools">Python, scikit-learn, Sentinel-2, DINOv2</div>
+        <a href="https://github.com/ishxn69/rangeland-photo-fusion-model" target="_blank" rel="noopener">View project ›</a>
       </div>
     </article>
   </div>
@@ -523,10 +521,13 @@ nav b{font-size:16px}
 <section class="alt" id="skills"><div class="wrap split">
   <h2>Skills.</h2>
   <div class="skills">
-    <div class="skill"><h3>Languages</h3><p>SQL, Python, R</p></div>
-    <div class="skill"><h3>Visualisation</h3><p>Power BI, Tableau, Excel, Matplotlib</p></div>
+    <div class="skill"><h3>Languages</h3><p>SQL, Python</p></div>
+    <div class="skill"><h3>Visualisation</h3><p>Power BI, Excel</p></div>
     <div class="skill"><h3>Analysis</h3><p>Statistics, regression, A/B testing, forecasting</p></div>
-    <div class="skill"><h3>Tools</h3><p>pandas, scikit-learn, PostgreSQL, Git</p></div>
+    <div class="skill"><h3>Machine learning</h3><p>TensorFlow, PyTorch, scikit-learn, Matplotlib, Local LLMs (Ollama)</p></div>
+    <div class="skill"><h3>Tools</h3><p>pandas, NumPy, PostgreSQL, Git, GitHub, APIs</p></div>
+    <div class="skill"><h3>Cloud</h3><p>AWS, Azure</p></div>
+    <div class="skill"><h3>AI Assisted Coding</h3><p>Claude Code, MCPs, Agent Context Management, Subagents, Skills, Hooks, Handoffs, Claude Cowork, Wispr Flow &amp; Handy (speech to text)</p></div>
   </div>
 </div></section>
 
@@ -667,6 +668,27 @@ document.querySelectorAll('.js-mail').forEach(function (a) {
 })();
 </script>
 <!-- TIMELINE FILL (experiment) end -->
+<!-- SVG TILT (experiment) start: delete this block and the matching CSS block to remove it -->
+<script>
+(function () {
+  // Mouse only, and never with reduced motion: tilt each project's SVG toward the cursor (max 11° sideways, 6° up/down)
+  if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.project').forEach(function (tile) {
+    var svg = tile.querySelector('.viz svg');
+    if (!svg) return;
+    tile.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || still.matches) return;
+      var r = tile.getBoundingClientRect();
+      var x = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+      var y = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+      svg.style.transform = 'rotateY(' + (x * 11).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+    });
+    tile.addEventListener('pointerleave', function () { svg.style.transform = ''; });
+  });
+})();
+</script>
+<!-- SVG TILT (experiment) end -->
 <!-- SCROLL CUE (experiment) start: delete this block and the matching CSS block to remove it -->
 <div class="scroll-cue" aria-hidden="true"><span class="mouse"><span class="wheel"></span></span><span class="touch"><span class="arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 5 5 1l4 4" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hand"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M7 15V3.5a2 2 0 0 1 4 0V12a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v5.5c0 4.7-3 8-7.5 8H11c-2.8 0-4.6-1.3-6-3.6L2.4 18.6a1.7 1.7 0 0 1 2.6-2.2z" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="round"/></svg></span></span></div>
 <!-- SCROLL CUE (experiment) end -->
